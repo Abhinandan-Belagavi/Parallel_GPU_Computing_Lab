@@ -1,65 +1,102 @@
 
-# Experiment 8 – Mixed Precision Model Training
+# EXP-8: Mixed Precision Training and Performance Analysis
 
 ## 1. Aim
 
-To train a convolutional neural network using standard FP32 precision and Automatic Mixed Precision (AMP), and compare their training time, GPU memory consumption, and test accuracy across different batch sizes.
+To implement and analyze deep learning model training using standard FP32 precision and Automatic Mixed Precision (AMP), and compare their performance in terms of training time, GPU memory consumption, and test accuracy across different batch sizes.
 
 ## 2. Hardware and Software Requirements
+
+### Hardware Configuration
 
 | Component | Specification |
 |---|---|
 | GPU | NVIDIA GeForce RTX 5060 Ti |
 | GPU Memory | 15.9 GB |
 | Compute Capability | 12.0 |
-| PyTorch | 2.15.0+cu132 |
-| CUDA Available | True |
-| Dataset | CIFAR-10 |
+| Tensor Cores | Supported |
+
+### Software Configuration
+
+| Component | Specification |
+|---|---|
 | Programming Language | Python |
-| Deep Learning Framework | PyTorch |
+| Deep Learning Framework | PyTorch 2.15.0+cu132 |
+| CUDA Availability | True |
+| GPU Driver | NVIDIA 610.88 |
 | Visualization | Matplotlib |
 
-## 3. Experiment Overview
+## 3. Introduction
 
-This experiment investigates how mixed precision training improves deep learning performance.
+Mixed Precision Training is a technique used to improve deep learning performance by using different numerical precisions during model training.
 
-Two training modes are compared:
+Traditional FP32 training uses 32-bit floating-point values for computations.
 
-- FP32: Standard 32-bit floating-point training.
-- AMP: Automatic Mixed Precision training using FP16 and FP32 operations.
+Automatic Mixed Precision (AMP) uses lower-precision operations where appropriate while retaining FP32 precision for operations that require greater numerical stability.
 
-The experiment also investigates the effect of batch size on training speed, GPU memory usage, and model accuracy.
+This experiment compares FP32 and AMP training to understand their impact on GPU performance and memory utilization.
 
-## 4. Implementation Steps
+## 4. Objectives
 
-1. Verify NVIDIA GPU and CUDA availability.
-2. Load the CIFAR-10 dataset.
-3. Define a Convolutional Neural Network.
-4. Train the model using standard FP32 precision.
-5. Enable Automatic Mixed Precision using torch.autocast.
-6. Use GradScaler for stable gradient scaling.
-7. Test multiple batch sizes: 32, 64, 128, 256, 512, 1024 and 2048.
-8. Record training time, test accuracy and peak GPU memory.
-9. Generate comparison tables and performance charts.
+- Verify GPU and CUDA availability.
+- Implement standard FP32 model training.
+- Implement Automatic Mixed Precision training.
+- Understand the use of torch.autocast and GradScaler.
+- Analyze the effect of different batch sizes.
+- Measure training execution time.
+- Measure peak GPU memory consumption.
+- Compare model test accuracy.
+- Generate performance comparison charts.
 
-## 5. Project Files
+## 5. Implementation Methodology
 
-| File | Description |
+The experiment follows these steps:
+
+1. GPU and CUDA verification.
+2. PyTorch environment verification.
+3. CNN model and dataset initialization.
+4. FP32 baseline model training.
+5. Automatic Mixed Precision implementation.
+6. AMP model training.
+7. Batch-size performance testing.
+8. Execution time and GPU memory measurement.
+9. FP32 and AMP comparison.
+10. Performance visualization and analysis.
+
+## 6. Project Files
+
+| Filename | Description |
 |---|---|
-| step0_check.py | Checks GPU and CUDA availability |
-| lab_common.py | Shared dataset, CNN and training functions |
-| step2_fp32.py | Executes FP32 training |
-| step3_see_autocast.py | Demonstrates automatic mixed precision |
-| step3_amp.py | Executes AMP training |
-| step4_batch_sweep.py | Compares different batch sizes |
-| step5_compare.py | Generates comparison tables and charts |
-| results.csv | Stores experimental results |
-| comparison.png | Visual comparison of FP32 and AMP |
-| screenshots/ | Contains all 11 experiment screenshots |
+| `step0_check.py` | Checks PyTorch, CUDA and GPU configuration. |
+| `lab_common.py` | Contains shared model, dataset and training functions. |
+| `step2_fp32.py` | Executes standard FP32 training. |
+| `step3_see_autocast.py` | Demonstrates automatic mixed precision. |
+| `step3_amp.py` | Executes AMP training. |
+| `step4_batch_sweep.py` | Tests multiple batch sizes in FP32 and AMP modes. |
+| `step5_compare.py` | Generates comparison tables and charts. |
+| `results.csv` | Stores recorded experimental results. |
+| `comparison.png` | Shows the performance comparison graph. |
+| `screenshots/` | Contains 11 screenshots of experimental execution. |
 
-## 6. Experimental Results
+## 7. Experimental Configuration
 
-### FP32 vs AMP Comparison
+The following batch sizes were evaluated:
+
+`32, 64, 128, 256, 512, 1024, 2048`
+
+Training configuration:
+
+- Number of epochs: 5
+- FP32: Standard floating-point precision.
+- AMP: Automatic Mixed Precision using FP16 autocasting.
+- Optimizer: Adam
+- GPU execution: CUDA
+
+## 8. Experimental Results
+
+### 8.1 FP32 vs AMP Comparison
+
+The following table presents the recorded experimental measurements.
 
 | Batch Size | FP32 Time (s) | AMP Time (s) | FP32 Memory (MB) | AMP Memory (MB) | FP32 Accuracy (%) | AMP Accuracy (%) |
 |---:|---:|---:|---:|---:|---:|---:|
@@ -71,115 +108,202 @@ The experiment also investigates the effect of batch size on training speed, GPU
 | 1024 | 6.02 | 3.53 | 5264 | 2397 | 67.01 | 66.48 |
 | 2048 | 6.03 | 3.50 | 10524 | 4783 | 54.55 | 55.13 |
 
-### Key Observations
+### 8.2 Key Observations
 
-- AMP achieved faster training for batch sizes 64 through 2048.
+**Training Time**
+
+- AMP was faster than FP32 for batch sizes 64, 128, 256, 512, 1024 and 2048.
 - At batch size 2048, AMP achieved approximately 1.72x speed-up.
-- At batch size 2048, AMP reduced peak allocated GPU memory by approximately 55%.
-- Accuracy remained comparable, although some variation was observed.
-- At batch size 32, AMP was slower than FP32.
-- Both FP32 and AMP completed the largest tested batch size of 2048.
+- At batch size 32, FP32 was faster than AMP.
 
-## 7. Performance Comparison
+**GPU Memory Consumption**
 
-### Training Time
+- AMP reduced peak GPU memory consumption across all tested batch sizes.
+- At batch size 2048, AMP saved approximately 55% GPU memory compared with FP32.
 
-AMP reduced training time for most tested batch sizes.
+**Test Accuracy**
 
-### GPU Memory
+- AMP maintained comparable test accuracy to FP32.
+- Small variations in accuracy were observed across different batch sizes.
+- The accuracy difference depends on the batch size and training execution.
 
-AMP reduced GPU memory consumption compared with FP32.
+**Batch Size**
 
-### Model Accuracy
+- Increasing batch size affects execution time and GPU memory utilization.
+- AMP provided better execution time for most tested batch sizes.
 
-The accuracy values varied across batch sizes. Mixed precision maintained comparable accuracy in the recorded experiments.
+## 9. Performance Comparison Graphs
 
-### Batch Size
+### 9.1 Training Time and GPU Memory Comparison
 
-Increasing batch size changes GPU utilization, training time, and memory requirements.
+The following graph compares FP32 and AMP execution time and peak GPU memory consumption for the initial batch-size experiments.
 
-## 8. Screenshots and Experimental Evidence
+![Initial Performance Comparison](screenshots/07_initial_performance_comparison.png)
 
-The following screenshots show the implementation and execution of the experiment.
+### 9.2 Extended Batch-Size Performance Comparison
+
+The extended comparison includes batch sizes from 32 to 2048.
+
+![Extended Performance Comparison](screenshots/10_extended_performance_comparison.png)
+
+### 9.3 Final Comparison Chart
+
+The generated comparison chart is also available as:
+
+![Final Comparison Chart](comparison.png)
+
+## 10. Screenshots and Experimental Evidence
+
+The following screenshots document the actual execution and outputs of the experiment.
 
 ### 1. PyTorch and GPU Verification
 
-![GPU Verification](screenshots/01_experiment_evidence.png)
+Verifies the PyTorch version, CUDA availability, GPU name, compute capability and GPU memory.
+
+![GPU and CUDA Verification](screenshots/01_gpu_cuda_verification.png)
 
 ### 2. NVIDIA GPU Status
 
-![NVIDIA SMI](screenshots/02_experiment_evidence.png)
+Displays GPU information using the NVIDIA System Management Interface (`nvidia-smi`).
+
+![NVIDIA GPU Status](screenshots/02_nvidia_gpu_status.png)
 
 ### 3. FP32 Baseline Training
 
-![FP32 Training](screenshots/03_experiment_evidence.png)
+Shows the execution output of the CNN model using standard FP32 precision.
+
+![FP32 Baseline Training](screenshots/03_fp32_baseline_training.png)
 
 ### 4. Common Code Execution
 
-![Common Code](screenshots/04_experiment_evidence.png)
+Shows the execution of the shared implementation file.
 
-### 5. AMP Training
+![Common Code Execution](screenshots/04_common_code_execution.png)
 
-![AMP Training](screenshots/05_experiment_evidence.png)
+### 5. Automatic Mixed Precision Training
 
-### 6. Batch Size Sweep – 32 to 256
+Displays model training results using Automatic Mixed Precision.
 
-![Batch Sweep](screenshots/06_experiment_evidence.png)
+![AMP Training](screenshots/05_amp_training.png)
 
-### 7. Initial Comparison Chart
+### 6. Initial Batch-Size Sweep
 
-![Initial Chart](screenshots/07_experiment_evidence.png)
+Shows FP32 and AMP training results for batch sizes 32, 64, 128 and 256.
 
-### 8. Extended Batch Size Sweep
+![Initial Batch Sweep](screenshots/06_batch_sweep_32_256.png)
 
-![Extended Batch Sweep](screenshots/08_experiment_evidence.png)
+### 7. Initial Performance Comparison
+
+Displays the comparison of execution time and GPU memory for the initial batch-size experiments.
+
+![Initial Comparison](screenshots/07_initial_performance_comparison.png)
+
+### 8. Extended Batch-Size Sweep
+
+Shows the extended FP32 and AMP experiments for batch sizes 512, 1024 and 2048.
+
+![Extended Batch Sweep](screenshots/08_extended_batch_sweep.png)
 
 ### 9. Initial Comparison Results
 
-![Comparison Results](screenshots/09_experiment_evidence.png)
+Displays the comparison table, speed-up, memory savings and accuracy differences for the initial batch sizes.
 
-### 10. Extended Comparison Chart
+![Initial Comparison Results](screenshots/09_initial_comparison_results.png)
 
-![Extended Chart](screenshots/10_experiment_evidence.png)
+### 10. Extended Performance Comparison
+
+Displays the performance graphs covering batch sizes from 32 to 2048.
+
+![Extended Performance Comparison](screenshots/10_extended_performance_comparison.png)
 
 ### 11. Final Comparison Results
 
-![Final Results](screenshots/11_experiment_evidence.png)
+Shows the final comparison table and calculated performance improvements for all tested batch sizes.
 
-## 9. Conclusion
+![Final Comparison Results](screenshots/11_final_comparison_results.png)
 
-The experiment demonstrates that Automatic Mixed Precision can improve deep learning training performance by reducing execution time and GPU memory consumption.
+## 11. Conclusion
 
-At batch size 2048, AMP achieved approximately 1.72x speed-up and 55% lower peak allocated GPU memory compared with FP32.
+This experiment demonstrates the performance benefits of Automatic Mixed Precision training compared with standard FP32 training.
 
-The results demonstrate the importance of mixed precision and batch-size tuning for efficient GPU-based deep learning.
+The recorded results show that AMP can reduce training execution time and GPU memory consumption while maintaining comparable test accuracy.
 
-## 10. Applications
+At batch size 2048:
 
-- Deep learning model training
-- GPU performance optimization
-- Large-scale neural network training
-- Cloud GPU cost reduction
-- Efficient AI model development
+- FP32 average epoch time: 6.03 seconds.
+- AMP average epoch time: 3.50 seconds.
+- Speed-up: Approximately 1.72x.
+- FP32 peak GPU memory: 10524 MB.
+- AMP peak GPU memory: 4783 MB.
+- GPU memory savings: Approximately 55%.
 
-## 11. How to Execute
+Therefore, Automatic Mixed Precision is an effective technique for improving GPU-based deep learning training efficiency.
 
-Install the required packages:
+## 12. Applications
+
+- Deep learning model training.
+- GPU performance optimization.
+- Efficient neural network computation.
+- Large-scale AI model development.
+- GPU memory optimization.
+- High-performance computing.
+
+## 13. How to Execute
+
+### Step 1: Install Required Packages
 
 ```bash
 pip install torch torchvision matplotlib
 ```
 
-Execute the scripts in order:
+### Step 2: Verify GPU and CUDA
 
 ```bash
 python step0_check.py
-python lab_common.py
+```
+
+### Step 3: Execute FP32 Training
+
+```bash
 python step2_fp32.py
+```
+
+### Step 4: Demonstrate Automatic Mixed Precision
+
+```bash
 python step3_see_autocast.py
+```
+
+### Step 5: Execute AMP Training
+
+```bash
 python step3_amp.py
+```
+
+### Step 6: Execute Batch-Size Experiments
+
+```bash
 python step4_batch_sweep.py
+```
+
+### Step 7: Generate Comparison Results
+
+```bash
 python step5_compare.py
 ```
 
-Note: The recorded results in this repository are transcribed from the experiment screenshots. New executions may produce different measurements.
+## 14. Repository Information
+
+**Repository:** Parallel_GPU_Computing_Lab
+
+**Experiment:** EXP-8 – Mixed Precision Training and Performance Analysis
+
+**Platform:** NVIDIA CUDA GPU
+
+**Framework:** PyTorch
+
+**Language:** Python
+
+---
+
+**Note:** The performance values in the results table are transcribed from the recorded experiment screenshots. Actual values may vary when the scripts are executed again due to GPU workload, warm-up, and execution conditions.
