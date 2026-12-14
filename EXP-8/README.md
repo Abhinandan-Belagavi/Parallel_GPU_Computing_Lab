@@ -128,4 +128,99 @@ AMP achieved approximately **1.72× speedup** and used approximately **54.5% les
 
 ## 7. Screenshots and Experimental Evidence
 
-### 7.1
+### 7.1 GPU and CUDA Verification
+
+![PyTorch GPU check](screenshots/01_pytorch_gpu_check.png)
+
+![NVIDIA GPU status](screenshots/02_nvidia_smi.png)
+
+### 7.2 FP32 Baseline Training
+
+![FP32 training](screenshots/03_fp32_training.png)
+
+### 7.3 Common Code Execution
+
+![Common code execution](screenshots/04_common_code_execution.png)
+
+### 7.4 AMP Training
+
+![AMP training](screenshots/05_amp_training.png)
+
+### 7.5 Initial Batch Size Sweep
+
+![Batch sweep 32 to 256](screenshots/06_batch_sweep_32_256.png)
+
+### 7.6 Initial Comparison Chart
+
+![Initial comparison chart](screenshots/07_comparison_chart_32_256.png)
+
+### 7.7 Extended Batch Size Sweep
+
+![Extended batch sweep](screenshots/08_extended_batch_sweep.png)
+
+### 7.8 Initial Comparison Results
+
+![Initial comparison results](screenshots/09_comparison_results_initial.png)
+
+### 7.9 Extended Comparison Chart
+
+![Extended comparison chart](screenshots/10_comparison_chart_extended.png)
+
+### 7.10 Final Comparison Results
+
+![Final comparison results](screenshots/11_final_comparison_results.png)
+
+## 8. Conclusion
+
+This experiment demonstrates the effect of mixed precision training and batch size selection on GPU performance.
+
+The comparison between FP32 and AMP shows that Automatic Mixed Precision can improve training speed and reduce GPU memory consumption while maintaining comparable accuracy.
+
+The results also demonstrate that selecting an appropriate batch size is important for balancing execution time, memory usage, and model accuracy.
+
+Therefore, AMP is a useful optimization technique for deep learning workloads running on modern CUDA-enabled GPUs.
+
+## 9. Applications
+
+- Deep learning model training
+- GPU performance optimization
+- Large-batch training
+- Memory-efficient neural network training
+- Accelerating deep learning workloads using CUDA
+
+## 10. Repository Structure
+
+```text
+EXP-8/
+│
+├── README.md
+├── step0_check.py
+├── lab_common.py
+├── step2_fp32.py
+├── step3_see_autocast.py
+├── step3_amp.py
+├── step4_batch_sweep.py
+├── step5_compare.py
+├── results.csv
+│
+└── screenshots/
+    ├── 01_pytorch_gpu_check.png
+    ├── 02_nvidia_smi.png
+    ├── 03_fp32_training.png
+    ├── 04_common_code_execution.png
+    ├── 05_amp_training.png
+    ├── 06_batch_sweep_32_256.png
+    ├── 07_comparison_chart_32_256.png
+    ├── 08_extended_batch_sweep.png
+    ├── 09_comparison_results_initial.png
+    ├── 10_comparison_chart_extended.png
+    └── 11_final_comparison_results.png
+```
+
+*The Python filenames above describe the reconstructed experiment scripts. Ensure those files are present in the repository before publishing this structure.*
+
+---
+
+**Experiment:** EXP-8 – Mixed Precision Training and Batch Size Optimization  
+**Course:** Parallel and GPU Computing Lab  
+**Repository:** Parallel_GPU_Computing_Lab
